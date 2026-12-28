@@ -22,7 +22,7 @@ const serverInfo: ExarotonServer = {
   status: 1,
   host: "example.test",
   port: 25565,
-  players: { max: 20, count: 1, list: ["LukeTheDuke10117"] },
+  players: { max: 20, count: 1, list: ["TestPlayer"] },
   software: { id: "fabric", name: "Fabric", version: "26.2" },
   shared: false
 };
@@ -38,8 +38,8 @@ function fakeApiClient(): OpenCraftApiClient {
     restart: vi.fn().mockResolvedValue(null),
     runCommand: vi.fn().mockResolvedValue(null),
     listPlayerLists: vi.fn().mockResolvedValue(["ops", "whitelist"]),
-    getPlayerList: vi.fn().mockResolvedValue(["LukeTheDuke10117"]),
-    addPlayerListEntries: vi.fn().mockResolvedValue(["LukeTheDuke10117"]),
+    getPlayerList: vi.fn().mockResolvedValue(["TestPlayer"]),
+    addPlayerListEntries: vi.fn().mockResolvedValue(["TestPlayer"]),
     removePlayerListEntries: vi.fn().mockResolvedValue([]),
     getFileInfo: vi.fn().mockResolvedValue({
       path: "server.properties",
@@ -144,17 +144,17 @@ describe("OpenCraft MCP tools", () => {
     await expectSuccess(client, "minecraft_stop_server", { confirmed: true });
     await expectSuccess(client, "minecraft_restart_server", { confirmed: true });
     await expectSuccess(client, "minecraft_send_message", { message: "locked in" });
-    await expectSuccess(client, "minecraft_give_item", { player: "LukeTheDuke10117", item: "diamond", amount: 2, confirmed: true });
-    await expectSuccess(client, "minecraft_teleport", { player: "LukeTheDuke10117", destinationPlayer: "Steve", confirmed: true });
-    await expectSuccess(client, "minecraft_set_gamemode", { player: "LukeTheDuke10117", mode: "survival", confirmed: true });
+    await expectSuccess(client, "minecraft_give_item", { player: "TestPlayer", item: "diamond", amount: 2, confirmed: true });
+    await expectSuccess(client, "minecraft_teleport", { player: "TestPlayer", destinationPlayer: "Steve", confirmed: true });
+    await expectSuccess(client, "minecraft_set_gamemode", { player: "TestPlayer", mode: "survival", confirmed: true });
     await expectSuccess(client, "minecraft_set_time", { time: "day", confirmed: true });
     await expectSuccess(client, "minecraft_set_weather", { weather: "clear", durationSeconds: 60, confirmed: true });
     await expectSuccess(client, "minecraft_set_gamerule", { rule: "keepInventory", value: true, confirmed: true });
-    await expectSuccess(client, "minecraft_run_command", { command: "/effect give LukeTheDuke10117 speed 30 1", confirmed: true });
+    await expectSuccess(client, "minecraft_run_command", { command: "/effect give TestPlayer speed 30 1", confirmed: true });
     await expectSuccess(client, "minecraft_list_player_lists");
     await expectSuccess(client, "minecraft_get_player_list", { list: "ops" });
-    await expectSuccess(client, "minecraft_update_player_list", { list: "whitelist", operation: "add", entries: ["LukeTheDuke10117"], confirmed: true });
-    await expectSuccess(client, "minecraft_update_player_list", { list: "whitelist", operation: "remove", entries: ["LukeTheDuke10117"], confirmed: true });
+    await expectSuccess(client, "minecraft_update_player_list", { list: "whitelist", operation: "add", entries: ["TestPlayer"], confirmed: true });
+    await expectSuccess(client, "minecraft_update_player_list", { list: "whitelist", operation: "remove", entries: ["TestPlayer"], confirmed: true });
     await expectSuccess(client, "minecraft_file_info", { path: "server.properties" });
     await expectSuccess(client, "minecraft_read_file", { path: "server.properties", maxCharacters: 1000 });
     await expectSuccess(client, "minecraft_read_config", { path: "server.properties" });
@@ -164,9 +164,9 @@ describe("OpenCraft MCP tools", () => {
     expect(api.start).toHaveBeenCalledWith("server/id");
     expect(api.stop).toHaveBeenCalledWith("server/id");
     expect(api.restart).toHaveBeenCalledWith("server/id");
-    expect(api.runCommand).toHaveBeenCalledWith("server/id", "effect give LukeTheDuke10117 speed 30 1");
-    expect(api.addPlayerListEntries).toHaveBeenCalledWith("server/id", "whitelist", ["LukeTheDuke10117"]);
-    expect(api.removePlayerListEntries).toHaveBeenCalledWith("server/id", "whitelist", ["LukeTheDuke10117"]);
+    expect(api.runCommand).toHaveBeenCalledWith("server/id", "effect give TestPlayer speed 30 1");
+    expect(api.addPlayerListEntries).toHaveBeenCalledWith("server/id", "whitelist", ["TestPlayer"]);
+    expect(api.removePlayerListEntries).toHaveBeenCalledWith("server/id", "whitelist", ["TestPlayer"]);
   });
 
   it("enforces confirmation, read-only mode, raw-command switches, and config keys", async () => {
