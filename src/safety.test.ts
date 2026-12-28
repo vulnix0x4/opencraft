@@ -15,13 +15,13 @@ const guarded: OpenCraftConfig = {
 
 describe("command safety", () => {
   it("accepts valid Minecraft names and resources", () => {
-    expect(minecraftName("Luke_42")).toBe("Luke_42");
+    expect(minecraftName("Lucas_42")).toBe("Lucas_42");
     expect(resourceLocation("firework_rocket")).toBe("minecraft:firework_rocket");
     expect(resourceLocation("create:brass_ingot")).toBe("create:brass_ingot");
   });
 
   it("rejects command injection and blocked raw commands", () => {
-    expect(() => minecraftName("Luke\nstop")).toThrow();
+    expect(() => minecraftName("Lucas\nstop")).toThrow();
     expect(() => validateRawCommand(guarded, "stop")).toThrow(/blocked/);
     expect(() => validateRawCommand(guarded, "say hello\nstop")).toThrow(/single line/);
   });

@@ -12,10 +12,10 @@ AI:    The log shows a Fabric mixin failure in sodium-extra immediately before
        the tick loop stopped. The installed build targets a different Minecraft
        version. I have not changed or restarted anything.
 
-You:   Give Luke 32 firework rockets.
-AI:    This changes Luke's inventory. Confirm the grant?
+You:   Give Lucas 32 firework rockets.
+AI:    This changes Lucas's inventory. Confirm the grant?
 You:   Yes.
-AI:    Done — Exaroton accepted 32 minecraft:firework_rocket for Luke.
+AI:    Done — Exaroton accepted 32 minecraft:firework_rocket for Lucas.
 ```
 
 ## One-sentence AI setup

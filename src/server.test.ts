@@ -30,7 +30,7 @@ const serverInfo: ExarotonServer = {
 function fakeApiClient(): OpenCraftApiClient {
   return {
     getServer: vi.fn().mockResolvedValue(serverInfo),
-    getLogs: vi.fn().mockResolvedValue({ content: "[Server thread/INFO]: Luke joined the game" }),
+    getLogs: vi.fn().mockResolvedValue({ content: "[Server thread/INFO]: Lucas joined the game" }),
     getRam: vi.fn().mockResolvedValue({ ram: 4 }),
     setMotd: vi.fn().mockImplementation(async (_serverId: string, motd: string) => ({ motd })),
     start: vi.fn().mockResolvedValue(null),

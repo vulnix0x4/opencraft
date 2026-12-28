@@ -12,7 +12,7 @@ Record a clean AI chat window and the Minecraft client side-by-side. Use a throw
 
 1. **0–5s:** Paste the one-sentence OpenCraft install and setup prompt, with the token area blurred.
 2. **4–11s:** Let Codex return live status, player count, software, and RAM.
-3. **11–20s:** Ask: `Give Luke 32 firework rockets.` Show the explicit confirmation step, confirm, then show the inventory update in Minecraft.
+3. **11–20s:** Ask: `Give Lucas 32 firework rockets.` Show the explicit confirmation step, confirm, then show the inventory update in Minecraft.
 4. **20–30s:** Ask: `Why did the last startup fail?` Show the log evidence and a named mod/dependency cause. Do not manufacture a crash; use a real sanitized example or skip this shot.
 5. **30–35s:** End on the wordmark and: `One sentence to install · 20+ typed tools · guarded by default · open source`.
 
@@ -30,7 +30,7 @@ Suggested follow-up:
 
 - `Who is online and is the server healthy?`
 - `Read the last 300 log lines and tell me what is actually wrong.`
-- `Give Luke 32 firework rockets.`
+- `Give Lucas 32 firework rockets.`
 - `Set the time to day and clear the weather.`
 - `Turn keepInventory on, but show me exactly what will change first.`
 - `Add Austin to the whitelist.`

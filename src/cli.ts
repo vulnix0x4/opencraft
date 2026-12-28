@@ -97,7 +97,7 @@ async function setup(): Promise<void> {
   process.stdout.write(`${pc.bold("Try asking Codex:")}\n`);
   process.stdout.write(`  “Who is online and is the server healthy?”\n`);
   process.stdout.write(`  “Read the last 300 log lines and diagnose the crash.”\n`);
-  process.stdout.write(`  “Give Luke 32 firework rockets.”\n\n`);
+  process.stdout.write(`  “Give Lucas 32 firework rockets.”\n\n`);
 }
 
 async function doctor(): Promise<void> {
